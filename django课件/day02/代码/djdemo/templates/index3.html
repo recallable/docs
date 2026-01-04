@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+    table{
+        border-collapse: collapse; /* 合并边框 */
+        width: 700px;
+    }
+    td{
+        border: 1px solid red;
+        text-align: center;
+    }
+    </style>
+</head>
+<body>
+    {% comment %}
+    如果用户是root则显示欢迎超级管理员回家，否则显示欢迎会员访问！
+    {% endcomment %}
+    {% if name == "root" %}
+    <p>欢迎超级管理员回家！</p>
+    {% else %}
+    <p>欢迎会员访问！</p>
+    {% endif %}
+
+    <table>
+        <tr>
+            <td>正序[counter]</td>
+            <td>正序[counter0]</td>
+            <td>倒序[revcounter]</td>
+            <td>倒序[revcounter0]</td>
+            <td>id</td>
+            <td>name</td>
+            <td>price</td>
+        </tr>
+        {% for book in book_list %}
+        {% if forloop.last %}
+        <tr style="background: aqua">
+        {% else %}
+        <tr>
+        {% endif %}
+            <td>{{ forloop.counter }}</td>
+            <td>{{ forloop.counter0 }}</td>
+            <td>{{ forloop.revcounter }}</td>
+            <td>{{ forloop.revcounter0 }}</td>
+            <td>{{ book.id }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

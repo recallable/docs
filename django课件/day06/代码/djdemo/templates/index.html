@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>分页</title>
+    <style>
+    .table-data{
+        border-collapse: collapse;
+        width: 680px;
+    }
+    .table-data td, th{
+        border: 1px solid red;
+        font-weight: normal;
+        text-align: center;
+    }
+    .paginator{
+        width: 680px;
+        text-align: center;
+        padding-top: 10px;
+    }
+    .paginator a{
+        color: #000;
+        text-decoration: none;
+        border: 1px solid lightsalmon;
+        padding: 4px 8px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .paginator a.current,
+    .paginator a:hover{
+        background: lightsalmon;
+        color: wheat;
+    }
+    </style>
+</head>
+<body>
+    <table class="table-data">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Sex</th>
+            <th>Class</th>
+            <th>Mobile</th>
+        </tr>
+        {% for student in page.object_list %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.sex }}</td>
+            <td>{{ student.classmate }}</td>
+            <td>{{ student.mobile }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="paginator">
+
+        <a href="?page=1">首页</a>
+        {% if page.has_previous %}
+        <a href="?page={{ page.previous_page_number }}">上一页</a>
+        <a href="?page={{ page.previous_page_number }}">{{ page.previous_page_number }}</a>
+        {% endif %}
+
+        <a>{{ page.number }}</a>
+        {% if page.has_next %}
+        <a href="?page={{ page.next_page_number }}">{{ page.next_page_number }}</a>
+        <a href="?page={{ page.next_page_number }}">下一页</a>
+        {% endif %}
+        <a href="?page={{ page.paginator.num_pages }}">尾页</a>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <p>名字：{{name}}</p>
+    <p>年龄：{{age}}</p>
+    <h1>DTL模板引擎</h1>
+<!--    HTML的注释-->
+
+    {# django模板引擎的单行注释 #}
+    {% comment %}
+    <h1>多行注释</h1>
+    {% endcomment %}
+
+    <p>num2={{ num2 }}</p>
+
+    <p>data1={{ data1 }}</p>
+    <p>data2={{ data2 }}</p>
+    <p>data3={{ data3 }}</p>
+    {# 提取集合的成员 #}
+    <p>data1.pop={{ data1.pop }}</p>
+    <p>data1.pop={{ data1.pop }}</p>
+    {# 提取元祖/列表的成员，注意！这里不支持负数下标 #}
+    <p>{{ data3.0 }}</p>
+    <p>{{ data3.2 }}</p>
+
+    {# 输出字典 #}
+    <p>{{ data4 }}</p>
+    <p>{{ data4.name }}</p>
+    <p>{{ data4.age }}</p>
+
+    {# 输出对象的属性 #}
+    <p>{{ data5.BASE_DIR }}</p>
+
+    {# 复杂结构的数据不建议直接输出 #}
+    <p>{{ book_list }}</p>
+
+    {# 除了django本身的对象，也可以输出python的对象或其他的自定义对象的属性 #}
+    {{ time.time }}  {# 如果是方法，不用在后面写小括号，否则会报错！ #}
+</body>
+</html>

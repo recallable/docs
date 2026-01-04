@@ -1,0 +1,46 @@
+{% load my_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>过滤器</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p>作者：{{author|default:"佚名"}} 内部实际上---> default(author, "佚名")</p> {# 当变量不存在或者值为None时，使用default指定的默认值 #}
+    <p>{{ content | safe }}  内部实际上 ---> safe(content) </p> {# 使用safe可以让django不要对html代码进行实体转义#}
+
+    <p>{{ content| length }}</p>
+
+    <p>{{ now | date:"Y-m-d H:i:s" }}</p>
+
+    <p>文件大小：{{ filesize | filesizeformat }}</p>
+
+    <p>地址：{{ addresses|join:"-"}}</p>
+    <p>随机提取成员：{{ addresses|random}}</p>
+
+    <p>裁剪内容长度：{{ content | truncatechars:30 }}</p>
+
+    <table border="1" width="600">
+        <tr>
+            <th>ID</th>
+            <th>name</th>
+            <th>price</th>
+        </tr>
+        {% for book in book_list %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>{{ mobile }}</p>
+    <p>{{ mobile | mobile }}</p>
+    <p>{{ mobile | mobile:"国庆快乐" }}</p>
+
+    <p>性别：{{ users.sex | sex }}</p>
+
+</body>
+</html>
